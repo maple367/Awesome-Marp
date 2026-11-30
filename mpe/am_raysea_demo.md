@@ -11,7 +11,7 @@ presentation:
   transition: none
 ---
 
-@import "am_raysea_mpe.css"
+@import "https://cdn.jsdelivr.net/gh/maple367/Awesome-Marp@main/mpe/am_raysea_mpe.css"
 
 <!-- slide class="cover_a" -->
 

@@ -5,7 +5,8 @@
 ## 文件
 
 - `am_raysea_mpe.css`：可直接 `@import` 的完整主题（含原主题全部自定义类）。
-- `am_raysea_demo.md`：示例 deck，覆盖封面、目录、过渡页、正文、分栏、引用、导航栏、尾页。
+- `am_raysea_demo.md`：示例 deck，覆盖封面、目录、过渡页、正文、分栏、引用、导航栏、尾页；使用远程 jsDelivr import。
+- `am_raysea_demo_local.md`：同一示例的本地 import 版（`am_raysea_mpe.css` 需与 md 同目录），用于离线或对照排查。
 
 ## 远程 import（推荐）
 
