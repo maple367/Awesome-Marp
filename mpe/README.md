@@ -1,28 +1,35 @@
 # am_raysea → Markdown Preview Enhanced
 
-把 `Awesome-Marp/themes/am_raysea.scss` + `am_template.scss` 编译后移植到 MPE 的 reveal.js 幻灯片。
+基于 `raysea.thmx`（全部 18 个幻灯片版式，1280×720 画布）1:1 像素校准并整合 Awesome-Marp 常用修饰类的 Markdown Preview Enhanced（reveal.js）单文件主题。
 
-## 文件
+## 文件说明
 
-- `am_raysea_mpe.css`：可直接 `@import` 的完整主题（含原主题全部自定义类）。
-- `am_raysea_demo.md`：示例 deck，覆盖封面、目录、过渡页、正文、分栏、引用、导航栏、尾页；使用远程 jsDelivr import。
-- `am_raysea_demo_local.md`：同一示例的本地 import 版（`am_raysea_mpe.css` 需与 md 同目录），用于离线或对照排查。
+- `am_raysea_mpe.bundle.css`：零外链单文件完整主题（约 106 KB）。内联 5 张 WebP 品牌图形（`:root` data URI），不包含 Font Awesome 或任何外部字体/图片请求，推荐直接 `@import`。
+- `am_raysea_mpe.bundle.less`：与 `am_raysea_mpe.bundle.css` 内容一致的 Less 副本，兼容 MPE 的 `.less` 编译管线。
+- `am_raysea_demo.md`：示例 deck，覆盖全部 18 个 `raysea.thmx` 版式及常用修饰类（使用远程 `@import`）。
+- `am_raysea_demo_local.md`：同一示例的本地 `@import "am_raysea_mpe.bundle.css"` 版，用于离线演示或本地排查。
 
-## 远程 import（推荐）
+## 引入方式
 
-MPE 会把远程 `.css` 转成 `<link rel="stylesheet">`，所以可以把主题推到 GitHub 后在多个仓库复用：
+### 远程 `@import`（推荐）
+
+MPE 会把远程 `.css` 转为 `<link rel="stylesheet">`，可在任意仓库直接复用：
 
 ```markdown
-@import "https://cdn.jsdelivr.net/gh/maple367/Awesome-Marp@main/mpe/am_raysea_mpe.css"
+@import "https://docs.maple367.eu.org/Awesome-Marp/mpe/am_raysea_mpe.bundle.css"
 ```
 
-**不要用 `raw.githubusercontent.com`**：它给 CSS 返回 `Content-Type: text/plain` 且带 `X-Content-Type-Options: nosniff`，浏览器拒绝应用，样式会静默失效。jsDelivr 和 GitHub Pages 返回正确的 `text/css`。实测：raw 的 CSS 加载后 `line-height: normal`，jsDelivr 同一文件为 `25.6px`。
+也可使用 jsDelivr 镜像（如需锁定版本，将 `@main` 替换为具体 commit SHA）：
 
-jsDelivr 有 CDN 缓存，更新后可能延迟几分钟；需要固定版本可用 commit SHA 替代 `@main`。离线场景保留本地副本更稳。
+```markdown
+@import "https://cdn.jsdelivr.net/gh/maple367/Awesome-Marp@main/mpe/am_raysea_mpe.bundle.css"
+```
 
-## 使用
+> **不要使用 `raw.githubusercontent.com`**：其对 CSS 返回 `Content-Type: text/plain` 且附带 `X-Content-Type-Options: nosniff`，浏览器会拒绝应用样式。GitHub Pages（`docs.maple367.eu.org`）与 jsDelivr 均返回正确的 `text/css`。
 
-把两个文件放在同一目录，Markdown 开头写：
+### 本地 `@import`（离线）
+
+将 `am_raysea_mpe.bundle.css` 放在 Markdown 同目录，开头写：
 
 ```markdown
 ---
@@ -38,12 +45,41 @@ presentation:
   transition: none
 ---
 
-@import "am_raysea_mpe.css"
+@import "am_raysea_mpe.bundle.css"
 ```
 
-几何尺寸固定为 1280×720：原主题的标题栏位置（如 `top:28px; left:90px; width:1000px`）和装饰图尺寸都按这个画布写死。改 `width`/`height` 需要同步改这些像素值。
+画布尺寸固定为 **1280×720**（与 `raysea.thmx` 16:9 母版 1pt = 1.3333px 一致）；所有版式的标题栏、分栏网格与角标坐标均按此画布精确对齐。
 
-## Marp → MPE 对照
+## 18 个 `raysea.thmx` 版式对照
+
+| 编号 | `raysea.thmx` 版式 | Slide 类名（含别名） | 推荐结构 / 容器 |
+| --- | --- | --- | --- |
+| L01 | RaySea — Cover A | `cover_a` | `#` 主标题 + `######` 副标题 + 底部 `<p>`（自动隐藏页码） |
+| L02 | RaySea — Title and Content | 默认 / `content` / `title-content` | `##` 标题 + 常规正文（列表、公式、引用、表格） |
+| L03 | RaySea — Transition | `trans` / `transition` | `# 01` 左侧梯形大号章节号 + `##` 右侧章节标题（可选 `<p>` 副标题） |
+| L04 | RaySea — Columns 50/50 | `cols-2` / `cols-2-55` | `##` + `.ldiv` / `.rdiv`（或 `.limg` / `.rimg`） |
+| L05 | RaySea — Comparison | `comparison` / `cols-2-comp` | `##` + `.ldiv`（底部对齐加粗）+ `.rdiv`（顶部对齐常规） |
+| L06 | RaySea — Title Only | `title-only` / `title_only` | 仅 `##` 标题与标准顶底装饰 |
+| L07 | RaySea — Blank | `blank` | 空白白底页（无装饰、自动隐藏页码） |
+| L08 | RaySea — Picture and Caption | `pic-caption` / `pic_caption` | `##` + 左 70% `.limg`（或 `.pic`）+ 右 30% `.rdiv`（或 `.caption-box`） |
+| L09 | RaySea — Figure 70 + Text 30 | `fig-73` / `figure-73` | `##` + 左 70% `.ldiv`/`.limg` + 右 30% `.rdiv` |
+| L10 | RaySea — Columns 70/30 | `cols-2-73` | `##` + 左 70% `.ldiv` + 右 30% `.rdiv` |
+| L11 | RaySea — Columns 60/40 | `cols-2-64` | `##` + 左 60% `.ldiv` + 右 40% `.rdiv` |
+| L12 | RaySea — Columns 40/60 | `cols-2-46` | `##` + 左 40% `.ldiv` + 右 60% `.rdiv` |
+| L13 | RaySea — Columns 30/70 | `cols-2-37` | `##` + 左 30% `.ldiv` + 右 70% `.rdiv` |
+| L14 | RaySea — Three Columns | `cols-3` | `##` + `.ldiv` + `.mdiv` + `.rdiv` |
+| L15 | RaySea — Two Rows | `rows-2` | `##` + `.tdiv` + `.bdiv` |
+| L16 | RaySea — Pin 3 | `pin-3` | `##` + 顶部通栏 `.tdiv` + 底部左右 `.ldiv` / `.rdiv` |
+| L17 | RaySea — Lastpage | `lastpage` | `#` 居中大标语 + `######` 联系方式 + 底部 `<p>` 公司名（自动隐藏页码） |
+| L18 | 标题幻灯片 | `title-slide` / `title_slide` | 白底居中 `#` 主标题 + `<p>`/`######` 副标题（自动隐藏页码） |
+
+## 保留的 Awesome-Marp 扩展类（无 Font Awesome 依赖）
+
+- **扩展封面与目录**：`cover_b`–`cover_e`、`toc_a`、`toc_b`、`fglass`、`col1_ol_sq` / `col1_ol_ci`、`cols2_ol_sq` / `cols2_ol_ci`、`cols2_ul_sq` / `cols2_ul_ci`。
+- **彩色引用盒子**：`bq-blue`、`bq-red`、`bq-green`、`bq-purple`、`bq-black`（标题栏首段使用纯 Unicode 几何标记 `■ ▲ ◆ ★ ●`，后续段落为浅色内容区）。
+- **辅助布局与字号**：`navbar`、`caption`、`fixedtitleA`、`fixedtitleB`、`footnote`、`tinytext` / `smalltext` / `largetext` / `hugetext`、`no_mark`。
+
+## Marp → MPE 写法对照
 
 | Marp 写法 | MPE 写法 |
 | --- | --- |
@@ -51,21 +87,11 @@ presentation:
 | `<!-- _class: cover_a -->` | `<!-- slide class="cover_a" -->` |
 | `headingDivider: [2,3]` | 手动 `<!-- slide -->` |
 | `paginate: true` | `presentation.slideNumber: true` |
-| `header: ...` / `footer: ...` 指令 | 在 slide 内写 `<header>...</header>` / `<footer>...</footer>` |
-| `theme: am_raysea` | `@import "am_raysea_mpe.css"` |
+| `header:` / `footer:` 指令 | 在 slide 内写 `<header>...</header>` / `<footer>...</footer>` |
+| `theme: am_raysea` | `@import "am_raysea_mpe.bundle.css"` |
 
-所有原主题类均已保留：`cover_a`–`cover_e`、`toc_a`/`toc_b`、`cols-2*` / `cols-3` / `rows-2` / `pin-3`、`col1_ol_*` / `cols2_ol_*` / `cols2_ul_*`、`bq-*`、`fglass`、`navbar`、`trans`、`caption`、`lastpage`、`fixedtitleA/B`、`tinytext`–`hugetext`、`no_mark` 等。
+## 兼容性与验证说明
 
-尾页标题用六级标题 `###### Thanks`，图标用 `<div class="icons"><ul><li>…</li></ul></div>` 加 `fa-envelope` / `fa-weixin` / `fa-phone-volume` / `fa-house`。
-
-## 已处理的兼容性差异
-
-- reveal.js 会给当前页写内联 `display:block`，覆盖主题的 grid/flex。移植 CSS 为这些页补了 `.present` 规则并用 `!important` 恢复原布局。
-- Marp 的 `header`/`footer` 默认脱离文档流；移植层补了 `position:absolute`，否则目录页、导航栏会把正文挤下去。
-- Marp 的 `data-marpit-pagination` 页码改为 reveal 的 `.slide-number`，样式保持主题右下角（raysea 为左下角）药丸样式。
-- 图片 alt 里的 `#l` / `#r` / `#c` 对齐选择器原样保留；Marp 的 `bg`、`w:`、`h:` 指令在 MPE 中无效。
-- 主题仍从 jsDelivr 加载装饰图，从 FontAwesome / Google 字体源加载字体；离线时需替换为本地资源。
-
-## 验证
-
-用 reveal.js 4.6.0 按 MPE 的 DOM（`.markdown-preview > .reveal > .slides > section`）渲染 8 页示例，1280×720 截图逐页检查：封面标题/Logo、目录两列与水印、正文标题栏与引用盒子、分栏、导航栏、过渡页、尾页均正常，无裁切或重叠。
+- **零外链**：5 张品牌素材（`--raysea-bg`、`--raysea-logo`、`--raysea-title-mark`、`--raysea-corner`、`--raysea-trans-bg`）全部内联为 WebP data URI；移除 Font Awesome 及其外部字体/图片请求，离线可直接渲染。
+- **reveal.js 适配**：为全部 grid/flex 版式补充 `.present` 选择器以覆盖 reveal.js 的内联 `display: block`；页码样式固定在左下角（`L01`、`L07`、`L17`、`L18` 自动隐藏）；`header`/`footer` 脱离文档流。
+- **编译与视觉校验**：`am_raysea_mpe.bundle.less` 通过 `less` 编译验证（保留 `:has()`、`:is()`、`clip-path: polygon()` 与全部 data URI）；全部 18 个版式在 1280×720 下与 PowerPoint `raysea.thmx` 原生渲染逐页比对校准。
