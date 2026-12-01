@@ -107,7 +107,7 @@ MPE 把 Marp 的 `![height:600](...)` 中的 `height:600` 当作替代文字。�
 
 ### 导出 PDF（Puppeteer / Chrome）
 
-使用 MPE 的 Puppeteer PDF 导出即可，不需要在 Markdown 里加入打印专用 `<style>`。主题会在 reveal.js 的 `print-pdf` 模式保留预览中的内边距、分栏和布局；幻灯片顶层的宽表格（包括 CSV 导入）会限制在正文宽度内，并允许长字段换行。
+使用 MPE 的 Puppeteer PDF 导出即可，不需要在 Markdown 里加入打印专用 `<style>`。主题会在 reveal.js 的 `print-pdf` 模式保留预览中的内边距、分栏和布局。幻灯片顶层表格（包括 CSV 导入）在预览和 PDF 中都使用正文宽度、固定列布局和相同字号，长字段可换行，无需添加版式类。
 
 ## 兼容性与验证说明
 

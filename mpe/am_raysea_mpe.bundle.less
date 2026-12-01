@@ -443,13 +443,13 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
   border-left: 0;
   border-right: 0;
 }
-/* Slide-level tables (including MPE CSV imports) must fit the printable content width. */
-html.print-pdf .markdown-preview .reveal .slides section:not(.stack) > table {
+/* Use the same slide-level table geometry in preview and PDF, including CSV imports. */
+.markdown-preview .reveal .slides section:not(.stack) > table {
   width: 100%;
   table-layout: fixed;
   font-size: 15px;
 }
-html.print-pdf .markdown-preview .reveal .slides section:not(.stack) > table :is(th, td) {
+.markdown-preview .reveal .slides section:not(.stack) > table :is(th, td) {
   padding: 4.9999995px 3px;
   white-space: normal;
   overflow-wrap: anywhere;
