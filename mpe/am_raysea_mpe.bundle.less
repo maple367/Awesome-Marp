@@ -235,6 +235,10 @@
   display: grid;
   place-items: center;
 }
+html.print-pdf .markdown-preview .reveal .slides .pdf-page:has(> section) {
+  /* A RaySea slide is one fixed canvas, even when reveal sees off-canvas content. */
+  max-height: var(--raysea-canvas-height);
+}
 html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
   page-break-after: auto;
 }
@@ -445,8 +449,11 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
   border-radius: 9px;
   margin: auto;
 }
-.markdown-preview .reveal .slides section img[height]:not([width]) {
-  /* If a column caps the width, keep the bitmap's original aspect ratio. */
+.markdown-preview .reveal .slides section img:is([width], [height]) {
+  /* Respect requested dimensions; the slide, not the column, clips overflow. */
+  max-width: none;
+  max-height: none;
+  flex-shrink: 0;
   object-fit: contain;
 }
 .markdown-preview .reveal .slides section img[alt*="#l"] { float: left; }
@@ -639,7 +646,7 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
   box-sizing: border-box;
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
+  overflow: visible;
   padding: 1.5px 14.4px 7.2px 14.4px;
 }
 .markdown-preview .reveal .slides section:is(.cols-2, .cols-2-55, .comparison, .cols-2-comp, .pic-caption, .pic_caption, .fig-73, .figure-73, .cols-2-73, .cols-2-64, .cols-2-46, .cols-2-37, .cols-3, .rows-2, .pin-3) > .limg,
@@ -662,8 +669,6 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
   justify-content: center;
 }
 .markdown-preview .reveal .slides section:is(.cols-2, .cols-2-55, .comparison, .cols-2-comp, .pic-caption, .pic_caption, .fig-73, .figure-73, .cols-2-73, .cols-2-64, .cols-2-46, .cols-2-37, .cols-3, .rows-2, .pin-3) > :is(.limg, .mimg, .rimg, .timg, .bimg) img {
-  max-width: 100%;
-  max-height: 100%;
   object-fit: contain;
 }
 
@@ -747,8 +752,6 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
   padding: 0;
 }
 .markdown-preview .reveal .slides section:is(.pic-caption, .pic_caption) > :is(.limg, .ldiv, .pic) img {
-  max-width: 100%;
-  max-height: 100%;
   object-fit: contain;
 }
 .markdown-preview .reveal .slides section:is(.pic-caption, .pic_caption) > :is(.rdiv, .caption-box) {
