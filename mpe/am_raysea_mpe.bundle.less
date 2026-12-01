@@ -117,7 +117,8 @@
   width: var(--raysea-canvas-width);
   height: var(--raysea-canvas-height);
   margin: 0;
-  padding: 165px 114px 166.5px 154.5px;
+  --raysea-slide-padding: 165px 114px 166.5px 154.5px;
+  padding: var(--raysea-slide-padding);
   box-sizing: border-box;
   background-color: #ffffff;
   font-family: var(--font-family-main);
@@ -234,6 +235,11 @@
   bottom: var(--raysea-number-y);
   display: grid;
   place-items: center;
+}
+html.print-pdf .markdown-preview .reveal .slides section:not(.stack) {
+  /* Override reveal's print reset without duplicating the screen geometry. */
+  padding: var(--raysea-slide-padding) !important;
+  display: var(--raysea-slide-display, block) !important;
 }
 html.print-pdf .markdown-preview .reveal .slides .pdf-page:has(> section) {
   /* A RaySea slide is one fixed canvas, even when reveal sees off-canvas content. */
@@ -437,6 +443,18 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
   border-left: 0;
   border-right: 0;
 }
+/* Slide-level tables (including MPE CSV imports) must fit the printable content width. */
+html.print-pdf .markdown-preview .reveal .slides section:not(.stack) > table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 15px;
+}
+html.print-pdf .markdown-preview .reveal .slides section:not(.stack) > table :is(th, td) {
+  padding: 4.9999995px 3px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
 
 .markdown-preview .reveal .slides section .MathJax,
 .markdown-preview .reveal .slides section .katex .katex-html {
@@ -470,7 +488,7 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 
 /* --- L01: RaySea — Cover A (cover_a) --- */
 .markdown-preview .reveal .slides section.cover_a {
-  padding: 873px 540px 79.95px 540px;
+  --raysea-slide-padding: 873px 540px 79.95px 540px;
   background-color: var(--color-coverbg);
   background-image: var(--raysea-bg);
   background-position: center center;
@@ -557,13 +575,13 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* --- L02: RaySea — Title and Content (default & .content / .title-content) --- */
 .markdown-preview .reveal .slides section.content,
 .markdown-preview .reveal .slides section.title-content {
-  padding: 165px 114px 166.5px 154.5px;
+  --raysea-slide-padding: 165px 114px 166.5px 154.5px;
 }
 
 /* --- L03: RaySea — Transition (trans / transition) --- */
 .markdown-preview .reveal .slides section.trans,
 .markdown-preview .reveal .slides section.transition {
-  padding: 337.5px 0 0 889.5px;
+  --raysea-slide-padding: 337.5px 0 0 889.5px;
   background-color: #ffffff;
   overflow: hidden;
 }
@@ -676,7 +694,8 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* Left (60, 140, 540x473.3), Right (673.3, 140, 540x473.3), gap 73.3 */
 .markdown-preview .reveal .slides section.cols-2,
 .markdown-preview .reveal .slides section.cols-2-55 {
-  padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-display: grid;
   display: grid;
   grid-template-columns: 810px 810px;
   column-gap: 109.95px;
@@ -692,7 +711,8 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* Left (60, 173.3, 540x440, anchor=b, bold), Right (673.3, 173.3, 540x440, anchor=t, normal) */
 .markdown-preview .reveal .slides section.comparison,
 .markdown-preview .reveal .slides section.cols-2-comp {
-  padding: 259.95px 100.05px 160.05px 90px;
+  --raysea-slide-padding: 259.95px 100.05px 160.05px 90px;
+  --raysea-slide-display: grid;
   display: grid;
   grid-template-columns: 810px 810px;
   column-gap: 109.95px;
@@ -718,12 +738,12 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* --- L06: RaySea — Title Only (title-only / title_only) --- */
 .markdown-preview .reveal .slides section.title-only,
 .markdown-preview .reveal .slides section.title_only {
-  padding: 163.95px 100.05px 100.05px 90px;
+  --raysea-slide-padding: 163.95px 100.05px 100.05px 90px;
 }
 
 /* --- L07: RaySea — Blank (blank) --- */
 .markdown-preview .reveal .slides section.blank {
-  padding: 0;
+  --raysea-slide-padding: 0;
   background-color: #ffffff;
 }
 .markdown-preview .reveal .slides section.blank::before {
@@ -734,7 +754,8 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* Left pic (60, 140, 786.7x473.3), Right caption (900, 140, 313.3x473.3), gap 53.3 */
 .markdown-preview .reveal .slides section.pic-caption,
 .markdown-preview .reveal .slides section.pic_caption {
-  padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-display: grid;
   display: grid;
   grid-template-columns: 1180.05px 469.95px;
   column-gap: 79.95px;
@@ -762,7 +783,8 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* Left figure/content (60, 140, 786.7x473.3), Right text (900, 140, 313.3x473.3), gap 53.3 */
 .markdown-preview .reveal .slides section.fig-73,
 .markdown-preview .reveal .slides section.figure-73 {
-  padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-display: grid;
   display: grid;
   grid-template-columns: 1180.05px 469.95px;
   column-gap: 79.95px;
@@ -777,7 +799,8 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* --- L10: RaySea — Columns 70/30 (cols-2-73) --- */
 /* Left (60, 140, 786.7x473.3), Right (900, 140, 313.3x473.3), gap 53.3 */
 .markdown-preview .reveal .slides section.cols-2-73 {
-  padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-display: grid;
   display: grid;
   grid-template-columns: 1180.05px 469.95px;
   column-gap: 79.95px;
@@ -791,7 +814,8 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* --- L11: RaySea — Columns 60/40 (cols-2-64) --- */
 /* Left (60, 140, 680x473.3), Right (786.7, 140, 426.7x473.3), gap 46.7 */
 .markdown-preview .reveal .slides section.cols-2-64 {
-  padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-display: grid;
   display: grid;
   grid-template-columns: 1020px 640.05px;
   column-gap: 70.05px;
@@ -805,7 +829,8 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* --- L12: RaySea — Columns 40/60 (cols-2-46) --- */
 /* Left (60, 140, 426.7x473.3), Right (533.3, 140, 680x473.3), gap 46.7 */
 .markdown-preview .reveal .slides section.cols-2-46 {
-  padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-padding: 210px 100.05px 160.05px 90px;
+  --raysea-slide-display: grid;
   display: grid;
   grid-template-columns: 640.05px 1020px;
   column-gap: 70.05px;
@@ -819,7 +844,8 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* --- L13: RaySea — Columns 30/70 (cols-2-37) --- */
 /* Left starts x=60 (286.7px), 20px gap, Right starts exact x=366.7 (846.7px), right margin 66.6px */
 .markdown-preview .reveal .slides section.cols-2-37 {
-  padding: 210px 99.9px 160.05px 90px;
+  --raysea-slide-padding: 210px 99.9px 160.05px 90px;
+  --raysea-slide-display: grid;
   display: grid;
   grid-template-columns: 430.05px 1270.05px;
   column-gap: 30px;
@@ -833,7 +859,8 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* --- L14: RaySea — Three Columns (cols-3) --- */
 /* Cols: (53.3,140,366.7), (456.0,140,366.7), (858.7,140,366.7), gap 36px */
 .markdown-preview .reveal .slides section.cols-3 {
-  padding: 210px 81.9px 160.05px 79.95px;
+  --raysea-slide-padding: 210px 81.9px 160.05px 79.95px;
+  --raysea-slide-display: grid;
   display: grid;
   grid-template-columns: 550.05px 550.05px 550.05px;
   column-gap: 54px;
@@ -848,7 +875,8 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* --- L15: RaySea — Two Rows (rows-2) --- */
 /* Top (73.3, 133.3, 1133.3x220), Bottom (73.3, 393.3, 1133.3x220), row-gap 40px */
 .markdown-preview .reveal .slides section.rows-2 {
-  padding: 199.95px 110.1px 160.05px 109.95px;
+  --raysea-slide-padding: 199.95px 110.1px 160.05px 109.95px;
+  --raysea-slide-display: grid;
   display: grid;
   grid-template-columns: 1699.95px;
   grid-template-rows: 330px 330px;
@@ -862,7 +890,8 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* --- L16: RaySea — Pin 3 (pin-3) --- */
 /* Top (73.3, 133.3, 1140x193.3), Bottom-L (73.3, 366.7, 540x246.7), Bottom-R (673.3, 366.7, 540x246.7) */
 .markdown-preview .reveal .slides section.pin-3 {
-  padding: 199.95px 100.05px 159.9px 109.95px;
+  --raysea-slide-padding: 199.95px 100.05px 159.9px 109.95px;
+  --raysea-slide-display: grid;
   display: grid;
   grid-template-columns: 810px 810px;
   column-gap: 90px;
@@ -879,7 +908,7 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* Full bg var(--raysea-bg), white logo (1176,0,96x96.9), slogan (133.3,251.8,1013.3x91.1) 72px bold,
    contact (160,359.3,960x60) 32px bold, bottom company (360,580,560x86.7) 24px Times/KaiTi */
 .markdown-preview .reveal .slides section.lastpage {
-  padding: 874.5px 540px 79.95px 540px;
+  --raysea-slide-padding: 874.5px 540px 79.95px 540px;
   background-color: var(--color-coverbg);
   background-image: var(--raysea-bg);
   background-position: center center;
@@ -965,7 +994,7 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* Title (160, 117.8, 960x250.7, anchor=b, 60pt=80px), Subtitle (160, 378.2, 960x173.8, 24pt=32px) */
 .markdown-preview .reveal .slides section.title-slide,
 .markdown-preview .reveal .slides section.title_slide {
-  padding: 567.3px 240px 252px 240px;
+  --raysea-slide-padding: 567.3px 240px 252px 240px;
   background-color: #ffffff;
   text-align: center;
   color: var(--color-main);
@@ -1015,6 +1044,12 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 /* Leave room for the navigation strip without changing standard layouts. */
 .markdown-preview .reveal .slides section.navbar:has(> header) {
   --raysea-heading-top: 67.5px;
+}
+.markdown-preview .reveal .slides section.fixedtitleA {
+  --raysea-slide-display: flex;
+}
+.markdown-preview .reveal .slides section:is(.fixedtitleB, .footnote) {
+  --raysea-slide-display: grid;
 }
 .markdown-preview .reveal .slides section.cover_e {
   width: 100%;

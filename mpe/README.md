@@ -105,6 +105,10 @@ MPE 把 Marp 的 `![height:600](...)` 中的 `height:600` 当作替代文字。�
 
 也可以直接使用 `<img src="figure.png" alt="图片说明" height="600">`。显式指定的宽高以逻辑画布为单位，不受分栏宽高限制；未指定尺寸的图片仍自动适应容器。图片、SVG 等内容可以越过分栏边界，只有超出 1920×1080 画布的部分会被裁切。
 
+### 导出 PDF（Puppeteer / Chrome）
+
+使用 MPE 的 Puppeteer PDF 导出即可，不需要在 Markdown 里加入打印专用 `<style>`。主题会在 reveal.js 的 `print-pdf` 模式保留预览中的内边距、分栏和布局；幻灯片顶层的宽表格（包括 CSV 导入）会限制在正文宽度内，并允许长字段换行。
+
 ## 兼容性与验证说明
 
 - **零外链**：5 张品牌素材（`--raysea-bg`、`--raysea-logo`、`--raysea-title-mark`、`--raysea-corner`、`--raysea-trans-bg`）全部内联为 WebP data URI；移除 Font Awesome 及其外部字体/图片请求，离线可直接渲染。
