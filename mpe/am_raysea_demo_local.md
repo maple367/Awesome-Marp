@@ -1,9 +1,10 @@
 ---
 presentation:
   theme: none.css
-  width: 1280
-  height: 720
+  width: 1920
+  height: 1080
   margin: 0
+  minScale: 0.01
   slideNumber: true
   controls: false
   progress: false
@@ -32,7 +33,7 @@ presentation:
 
 | 项目 | 规格 |
 | --- | --- |
-| 画布尺寸 | 1280 × 720 |
+| 画布尺寸 | 1920 × 1080 |
 | 资源依赖 | 零外链（WebP 内联，无 Font Awesome） |
 
 <!-- slide class="trans" -->
@@ -49,15 +50,15 @@ presentation:
 
 <div class="ldiv">
 
-- 左栏容器 `.ldiv`（宽 540px）
+- 左栏容器 `.ldiv`（宽 810px）
 - `cols-2` / `cols-2-55` 均可触发
 
 </div>
 
 <div class="rdiv">
 
-- 右栏容器 `.rdiv`（宽 540px）
-- 两栏间距 73.3px，严格对齐母版
+- 右栏容器 `.rdiv`（宽 810px）
+- 两栏间距 110px，严格对齐母版
 
 </div>
 
@@ -91,12 +92,12 @@ presentation:
 ## L08 · 图片与说明（Picture and Caption）
 
 <div class="limg">
-<img alt="RaySea 示例图" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='460' viewBox='0 0 780 460'%3E%3Crect width='780' height='460' rx='14' fill='%23eef3fa' stroke='%237898c4' stroke-width='3'/%3E%3Cpath d='M60 360 Q220 120 390 250 T720 110' fill='none' stroke='%230c479d' stroke-width='6'/%3E%3Ccircle cx='390' cy='250' r='9' fill='%23e87d2e'/%3E%3Ctext x='390' y='415' text-anchor='middle' font-family='sans-serif' font-size='26' fill='%23334155'%3E70%25 Picture Container (.limg)%3C/text%3E%3C/svg%3E" />
+<img alt="RaySea 示例图" height="690" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='460' viewBox='0 0 780 460'%3E%3Crect width='780' height='460' rx='14' fill='%23eef3fa' stroke='%237898c4' stroke-width='3'/%3E%3Cpath d='M60 360 Q220 120 390 250 T720 110' fill='none' stroke='%230c479d' stroke-width='6'/%3E%3Ccircle cx='390' cy='250' r='9' fill='%23e87d2e'/%3E%3Ctext x='390' y='415' text-anchor='middle' font-family='sans-serif' font-size='26' fill='%23334155'%3E70%25 Picture Container (.limg)%3C/text%3E%3C/svg%3E" />
 </div>
 
 <div class="rdiv">
 
-右侧说明区 `.rdiv`（宽 313.3px）
+右侧说明区 `.rdiv`（宽 470px）
 
 左侧 `.limg` 自动按 `object-fit: contain` 居中缩放，不溢出容器边界。
 
@@ -108,14 +109,14 @@ presentation:
 
 <div class="ldiv">
 
-- 左侧主视觉 / 数据区（宽 786.7px）
+- 左侧主视觉 / 数据区（宽 1180px）
 - 可放图表、代码、表格或公式推导
 
 </div>
 
 <div class="rdiv">
 
-右侧解读区（宽 313.3px）
+右侧解读区（宽 470px）
 
 提炼 2–3 条核心结论，配合左侧主图阅读。
 
@@ -127,8 +128,8 @@ presentation:
 
 <div class="ldiv">
 
-- 左栏 70%（786.7px）：适合长文本或表格
-- 右栏 30%（313.3px）：适合要点补充
+- 左栏 70%（1180px）：适合长文本或表格
+- 右栏 30%（470px）：适合要点补充
 
 </div>
 
@@ -145,14 +146,14 @@ presentation:
 
 <div class="ldiv">
 
-- 左栏 60%（680px）
-- 间距 46.7px
+- 左栏 60%（1020px）
+- 间距 70px
 
 </div>
 
 <div class="rdiv">
 
-- 右栏 40%（426.7px）
+- 右栏 40%（640px）
 - 适合主次分栏说明
 
 </div>
@@ -163,14 +164,14 @@ presentation:
 
 <div class="ldiv">
 
-- 左栏 40%（426.7px）
+- 左栏 40%（640px）
 - 适合要点提纲
 
 </div>
 
 <div class="rdiv">
 
-- 右栏 60%（680px）
+- 右栏 60%（1020px）
 - 适合展开论证或右侧配图
 
 </div>
@@ -181,14 +182,14 @@ presentation:
 
 <div class="ldiv">
 
-- 左栏 30%（286.7px）
+- 左栏 30%（430px）
 - 适合目录 / 摘要
 
 </div>
 
 <div class="rdiv">
 
-- 右栏 70%（846.7px）
+- 右栏 70%（1270px）
 - 适合宽表、长公式或大图展示
 
 </div>
@@ -200,21 +201,21 @@ presentation:
 <div class="ldiv">
 
 - 左栏 `.ldiv`
-- 宽 366.7px
+- 宽 550px
 
 </div>
 
 <div class="mdiv">
 
 - 中栏 `.mdiv`
-- 宽 366.7px
+- 宽 550px
 
 </div>
 
 <div class="rdiv">
 
 - 右栏 `.rdiv`
-- 宽 366.7px
+- 宽 550px
 
 </div>
 
@@ -224,14 +225,14 @@ presentation:
 
 <div class="tdiv">
 
-- 上栏 `.tdiv`（1133.3 × 220px）
+- 上栏 `.tdiv`（1700 × 330px）
 - 适合放背景设定或实验方法
 
 </div>
 
 <div class="bdiv">
 
-- 下栏 `.bdiv`（1133.3 × 220px，行距 40px）
+- 下栏 `.bdiv`（1700 × 330px，行距 60px）
 - 适合放结果结论或对比总结
 
 </div>
@@ -242,19 +243,19 @@ presentation:
 
 <div class="tdiv">
 
-- 顶部通栏 `.tdiv`（1140 × 193.3px）：总览结论
+- 顶部通栏 `.tdiv`（1710 × 290px）：总览结论
 
 </div>
 
 <div class="ldiv">
 
-- 左下 `.ldiv`（540 × 246.7px）：方案 A
+- 左下 `.ldiv`（810 × 370px）：方案 A
 
 </div>
 
 <div class="rdiv">
 
-- 右下 `.rdiv`（540 × 246.7px）：方案 B
+- 右下 `.rdiv`（810 × 370px）：方案 B
 
 </div>
 
@@ -268,7 +269,7 @@ presentation:
 
 <!-- slide class="navbar" -->
 
-<header>**RaySea** · *Awesome-Marp → MPE*</header>
+<header><strong>RaySea</strong><em>Awesome-Marp → MPE</em></header>
 
 ## 扩展修饰 · 顶部导航栏（navbar）
 

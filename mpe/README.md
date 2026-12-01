@@ -1,6 +1,6 @@
 # am_raysea → Markdown Preview Enhanced
 
-基于 `raysea.thmx`（全部 18 个幻灯片版式，1280×720 画布）1:1 像素校准并整合 Awesome-Marp 常用修饰类的 Markdown Preview Enhanced（reveal.js）单文件主题。
+基于 `raysea.thmx` 的全部 18 个幻灯片版式，整合 Awesome-Marp 常用修饰类的 Markdown Preview Enhanced（reveal.js）单文件主题。
 
 ## 文件说明
 
@@ -35,9 +35,10 @@ MPE 会把远程 `.css` 转为 `<link rel="stylesheet">`，可在任意仓库直
 ---
 presentation:
   theme: none.css
-  width: 1280
-  height: 720
+  width: 1920
+  height: 1080
   margin: 0
+  minScale: 0.01
   slideNumber: true
   controls: false
   progress: false
@@ -48,7 +49,7 @@ presentation:
 @import "am_raysea_mpe.bundle.css"
 ```
 
-画布尺寸固定为 **1280×720**（与 `raysea.thmx` 16:9 母版 1pt = 1.3333px 一致）；所有版式的标题栏、分栏网格与角标坐标均按此画布精确对齐。
+逻辑画布为 **1920×1080**（16:9，`raysea.thmx` 母版的 1 pt 对应 2 px）。旧稿须同步修改 `presentation.width` 和 `presentation.height`；`minScale: 0.01` 允许窄分屏继续缩小画布，避免被 reveal.js 默认最小缩放值截断。
 
 ## 18 个 `raysea.thmx` 版式对照
 
@@ -90,8 +91,22 @@ presentation:
 | `header:` / `footer:` 指令 | 在 slide 内写 `<header>...</header>` / `<footer>...</footer>` |
 | `theme: am_raysea` | `@import "am_raysea_mpe.bundle.css"` |
 
+### 分栏内的图片尺寸
+
+MPE 把 Marp 的 `![height:600](...)` 中的 `height:600` 当作替代文字。改用 MPE 的图片属性，并保留 `<div>` 与 Markdown 图片之间的空行：
+
+```markdown
+<div class="ldiv">
+
+![图片说明](figure.png){height=600}
+
+</div>
+```
+
+也可以在 `<div>` 内直接使用 `<img src="figure.png" alt="图片说明" height="600">`。`600` 指逻辑画布中的高度；窗口缩放会等比缩放图片，专用图片槽还会限制图片边框不超出容器。
+
 ## 兼容性与验证说明
 
 - **零外链**：5 张品牌素材（`--raysea-bg`、`--raysea-logo`、`--raysea-title-mark`、`--raysea-corner`、`--raysea-trans-bg`）全部内联为 WebP data URI；移除 Font Awesome 及其外部字体/图片请求，离线可直接渲染。
-- **reveal.js 适配**：为全部 grid/flex 版式补充 `.present` 选择器以覆盖 reveal.js 的内联 `display: block`；页码样式固定在左下角（`L01`、`L07`、`L17`、`L18` 自动隐藏）；`header`/`footer` 脱离文档流。
-- **编译与视觉校验**：`am_raysea_mpe.bundle.less` 通过 `less` 编译验证（保留 `:has()`、`:is()`、`clip-path: polygon()` 与全部 data URI）；全部 18 个版式在 1280×720 下与 PowerPoint `raysea.thmx` 原生渲染逐页比对校准。
+- **reveal.js 适配**：页码使用 reveal.js 的 `--slide-scale` 跟随画布缩放，并锚定在画布内左下角；reveal.js 的 `?print-pdf` 模式下锚定到各页。`L01`、`L07`、`L17`、`L18` 隐藏页码。`slideNumber: false` 仍可关闭全部页码。
+- **布局缩放**：18 个版式的绝对长度由已校准的 1280×720 基准按 1.5 倍换算，保留原有版式比例；封面和过渡页的内联位图也按新画布生成。
