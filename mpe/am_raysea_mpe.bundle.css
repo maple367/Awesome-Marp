@@ -447,7 +447,48 @@ html.print-pdf .markdown-preview .reveal .slides .pdf-page:last-child {
 .markdown-preview .reveal .slides section:not(.stack) > table {
   width: 100%;
   table-layout: fixed;
-  font-size: 15px;
+  --raysea-table-columns: 3;
+  font-size: clamp(15px, calc(0.84em - (var(--raysea-table-columns) - 3) * 1.3px), 0.84em);
+}
+/* Later matches win, so the longest row sets the font size. Cap at 16 columns. */
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(4 of th, td)) {
+  --raysea-table-columns: 4;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(5 of th, td)) {
+  --raysea-table-columns: 5;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(6 of th, td)) {
+  --raysea-table-columns: 6;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(7 of th, td)) {
+  --raysea-table-columns: 7;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(8 of th, td)) {
+  --raysea-table-columns: 8;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(9 of th, td)) {
+  --raysea-table-columns: 9;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(10 of th, td)) {
+  --raysea-table-columns: 10;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(11 of th, td)) {
+  --raysea-table-columns: 11;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(12 of th, td)) {
+  --raysea-table-columns: 12;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(13 of th, td)) {
+  --raysea-table-columns: 13;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(14 of th, td)) {
+  --raysea-table-columns: 14;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(15 of th, td)) {
+  --raysea-table-columns: 15;
+}
+.markdown-preview .reveal .slides section:not(.stack) > table:has(> :is(thead, tbody, tfoot) > tr > :nth-child(16 of th, td)) {
+  --raysea-table-columns: 16;
 }
 .markdown-preview .reveal .slides section:not(.stack) > table :is(th, td) {
   padding: 4.9999995px 3px;
